@@ -57,11 +57,18 @@ export class CodeEditor {
     this.syncScroll();
   }
 
+
   private syncScroll(): void {
-    this.highlightLayer.scrollTop = this.textarea.scrollTop;
-    this.highlightLayer.scrollLeft = this.textarea.scrollLeft;
-    this.gutterLayer.style.transform = `translateY(${-this.textarea.scrollTop}px)`;
+    const top = this.textarea.scrollTop;
+    const left = this.textarea.scrollLeft;
+  
+    this.highlightLayer.style.transform =
+      `translate3d(${-left}px, ${-top}px, 0)`;
+  
+    this.gutterLayer.style.transform =
+      `translateY(${-top}px)`;
   }
+
 
   /** Переход к строке/столбцу объявления: фокус, выделение имени, прокрутка и подсветка строки. */
   public goToPosition(line: number, column: number, highlightText: string): void {
