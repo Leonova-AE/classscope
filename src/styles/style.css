@@ -1,0 +1,687 @@
+/* ============================================================
+   ClassScope — светлые нейтральные темы, сдержанный синий акцент
+   ============================================================ */
+
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --border: #e1e4e8;
+  --border-strong: #cfd5dd;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --warning: #b45309;
+  --warning-soft: #fff7ed;
+  --ok: #15803d;
+  --radius: 8px;
+  --font-main: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- Верхняя панель ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Кнопки и элементы управления ---------- */
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.select {
+  appearance: auto;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  max-width: 230px;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Панель анализа ---------- */
+
+.status-strip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.status-box {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.status-message {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-idle {
+  color: var(--muted);
+}
+
+.status-success {
+  color: var(--ok);
+}
+
+.status-warning {
+  color: var(--warning);
+}
+
+.status-error {
+  color: var(--danger);
+}
+
+.status-time {
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ---------- Рабочая область ---------- */
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.pane-editor {
+  border-right: 1px solid var(--border);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pane-hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.zoom-controls {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- Редактор кода ---------- */
+
+.editor-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--panel);
+}
+
+.editor-gutter {
+  width: 56px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+.editor-gutter-numbers {
+  padding: 12px 10px 12px 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  white-space: pre;
+  user-select: none;
+  will-change: transform;
+}
+
+.editor-stack {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#editor-highlight {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  tab-size: 4;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  min-height: 100%;
+}
+
+#editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: none;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text);
+  outline: none;
+}
+
+#editor::selection {
+  background: rgba(37, 99, 235, 0.22);
+}
+
+#editor::placeholder {
+  color: var(--muted);
+  opacity: 0.9;
+}
+
+.tok-keyword {
+  color: #7c3aed;
+}
+
+.tok-type {
+  color: #0369a1;
+}
+
+.tok-string {
+  color: #15803d;
+}
+
+.tok-comment {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.tok-number {
+  color: #b45309;
+}
+
+.editor-flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: rgba(37, 99, 235, 0.18);
+  border-left: 3px solid var(--accent);
+  pointer-events: none;
+  animation: editor-flash-fade 1.2s ease forwards;
+}
+
+@keyframes editor-flash-fade {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Диагностика под редактором ---------- */
+
+.diagnostics {
+  flex-shrink: 0;
+  max-height: 150px;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  padding-bottom: 6px;
+}
+
+.diag-header {
+  padding: 8px 14px 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.diag-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  padding: 6px 10px;
+  margin: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.diag-row:hover {
+  background: #fee2e2;
+}
+
+.diag-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.diag-line {
+  font-weight: 600;
+  color: #b91c1c;
+  flex-shrink: 0;
+}
+
+.diag-message {
+  min-width: 0;
+}
+
+/* ---------- Область диаграммы ---------- */
+
+.diagram-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--panel);
+  background-image: radial-gradient(#e5e8ec 1px, transparent 1px);
+  background-size: 16px 16px;
+  cursor: grab;
+}
+
+.diagram-viewport:active {
+  cursor: grabbing;
+}
+
+.diagram-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.diagram-canvas svg {
+  display: block;
+}
+
+.diagram-viewport.is-outdated .diagram-canvas {
+  opacity: 0.45;
+  filter: grayscale(40%);
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+
+/* Выделение выбранного класса и наведение (CSS переопределяет инлайновые атрибуты SVG) */
+.uml-class .uml-box {
+  transition: stroke 120ms ease;
+}
+
+.uml-class:hover .uml-box {
+  stroke: var(--accent);
+}
+
+.uml-class.selected .uml-box {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  fill: var(--accent-soft);
+}
+
+.uml-external .uml-box {
+  stroke-dasharray: 5 4;
+}
+
+.diagram-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Атрибут hidden должен побеждать display:flex плейсхолдера. */
+.diagram-placeholder[hidden] {
+  display: none;
+}
+
+.outdated-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+  background: var(--warning-soft);
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+/* ---------- Панель сведений о классе ---------- */
+
+.class-details {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 7;
+  width: 330px;
+  max-height: calc(100% - 28px);
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  padding: 14px;
+}
+
+.details-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.details-top h3 {
+  margin: 0;
+  font-size: 15px;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.details-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-external {
+  background: var(--warning-soft);
+  color: #c2410c;
+}
+
+.badge-abstract {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+.details-meta {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.details-label {
+  color: var(--muted);
+}
+
+#details-base {
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.details-section h4 {
+  margin: 12px 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.member-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.member-list li {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 8px;
+  background: #f8fafc;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.member-empty {
+  color: var(--muted);
+  background: transparent;
+}
+
+.member-static {
+  text-decoration: underline;
+}
+
+.member-abstract {
+  font-style: italic;
+}
+
+.details-goto {
+  margin-top: 14px;
+  width: 100%;
+}
+
+/* ---------- Адаптивность ---------- */
+
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(280px, 45%) minmax(0, 1fr);
+  }
+
+  .pane-editor {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .status-box {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .status-message {
+    white-space: normal;
+  }
+
+  .class-details {
+    width: min(330px, calc(100% - 28px));
+  }
+}

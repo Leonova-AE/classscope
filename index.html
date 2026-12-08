@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ClassScope — генератор UML-диаграмм классов из кода TypeScript</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">ClassScope</span>
+          <span class="brand-subtitle">Генерация UML-диаграмм классов по исходному коду TypeScript</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-load-file" class="btn" type="button">Загрузить файл</button>
+        <select id="select-example" class="select" aria-label="Демонстрационный пример">
+          <option value="" disabled selected>Пример…</option>
+        </select>
+        <button id="btn-analyze" class="btn btn-primary" type="button">Построить UML-диаграмму</button>
+        <button id="btn-export-svg" class="btn" type="button">Скачать SVG</button>
+        <button id="btn-clear" class="btn" type="button">Очистить</button>
+        <input type="file" id="file-input" accept=".ts,text/plain" hidden />
+      </div>
+    </header>
+
+    <div class="status-strip">
+      <div class="stat-chip">
+        <span class="stat-label">Классы</span>
+        <span class="stat-value" id="stat-classes">0</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Атрибуты</span>
+        <span class="stat-value" id="stat-attributes">0</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Методы</span>
+        <span class="stat-value" id="stat-methods">0</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Наследование</span>
+        <span class="stat-value" id="stat-relations">0</span>
+      </div>
+      <div class="status-box">
+        <span class="status-message status-idle" id="status-message">Готов к работе</span>
+        <span class="status-time" id="status-time"></span>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <section class="pane pane-editor" aria-label="Исходный код">
+        <div class="pane-header">
+          <span>Исходный код TypeScript</span>
+          <span class="pane-hint">Ctrl+Enter — анализ</span>
+        </div>
+        <div class="editor-wrap">
+          <div class="editor-gutter" aria-hidden="true">
+            <div class="editor-gutter-numbers" id="editor-gutter-numbers">1</div>
+          </div>
+          <div class="editor-stack">
+            <pre id="editor-highlight" aria-hidden="true"></pre>
+            <textarea
+              id="editor"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              wrap="off"
+              placeholder="Введите или вставьте TypeScript-код, например:&#10;&#10;class User {&#10;  name: string;&#10;  getName(): string { return this.name; }&#10;}"
+            ></textarea>
+          </div>
+        </div>
+        <div class="diagnostics" id="diagnostics" hidden></div>
+      </section>
+
+      <section class="pane pane-diagram" aria-label="UML-диаграмма">
+        <div class="pane-header">
+          <span>UML-диаграмма</span>
+          <div class="zoom-controls">
+            <button id="btn-zoom-in" class="btn btn-small" type="button" title="Приблизить">+</button>
+            <button id="btn-zoom-out" class="btn btn-small" type="button" title="Отдалить">−</button>
+            <button id="btn-zoom-reset" class="btn btn-small" type="button" title="Вписать диаграмму в область">Вписать</button>
+          </div>
+        </div>
+        <div class="diagram-viewport" id="diagram-viewport">
+          <div class="diagram-canvas" id="diagram-canvas"></div>
+          <div class="diagram-placeholder" id="diagram-placeholder">Диаграмма не построена</div>
+          <div class="outdated-badge" id="outdated-badge" hidden>Код изменён — диаграмма устарела</div>
+
+          <aside class="class-details" id="class-details" hidden>
+            <div class="details-top">
+              <h3 id="details-title">Класс</h3>
+              <button id="btn-close-details" class="btn btn-small" type="button" title="Закрыть панель сведений">✕</button>
+            </div>
+            <div class="details-badges" id="details-badges"></div>
+            <p class="details-meta" id="details-meta"></p>
+            <p class="details-meta"><span class="details-label">Базовый класс:</span> <span id="details-base">—</span></p>
+            <div class="details-section">
+              <h4>Атрибуты</h4>
+              <ul id="details-attributes" class="member-list"></ul>
+            </div>
+            <div class="details-section">
+              <h4>Методы</h4>
+              <ul id="details-methods" class="member-list"></ul>
+            </div>
+            <button id="btn-go-to-source" class="btn btn-primary details-goto" type="button">Перейти к исходному коду</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

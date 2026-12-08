@@ -1,0 +1,25 @@
+{
+  "name": "classscope",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Локальное веб-приложение для генерации UML-диаграмм классов по исходному коду TypeScript (статический AST-анализ, без выполнения пользовательского кода)",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "typescript": "~5.6.3"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
