@@ -319,25 +319,27 @@ body {
 }
 
 
+
 #editor-highlight {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  height: auto;
+  min-height: 100%;
   margin: 0;
   padding: 12px 14px;
+  box-sizing: border-box;
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 20px;
   tab-size: 4;
   white-space: pre;
-  overflow: auto;
-  scrollbar-width: none;
+  overflow: visible;
   pointer-events: none;
-}
-
-#editor-highlight::-webkit-scrollbar {
-  display: none;
+  transform-origin: top left;
+  will-change: transform;
 }
 
 #editor {
